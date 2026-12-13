@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Room 412 Mart — Hostel Launch Sale</title>
+  <meta
+    name="description"
+    content="Launch offer deals on chocolates & skincare at Room 412. UPI only. Self-pickup from Room 412."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to products</a>
+
+  <div id="closed-banner" class="closed-banner" role="alert" hidden>
+    <span aria-hidden="true">🌙</span>
+    <span>Store is closed right now. You can browse deals, but ordering is paused.</span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-row">
+        <div class="brand-identity">
+          <div class="brand-logo" aria-hidden="true">412</div>
+          <div>
+            <h1 id="header-store-name" class="brand-title">Room 412 Mart</h1>
+            <p class="brand-subtitle">Launch Deals • UPI Only • Self-Pickup</p>
+          </div>
+        </div>
+
+        <div class="pickup-pill" aria-label="Self pickup only from Room 412">
+          <span class="status-dot" id="status-dot" aria-hidden="true"></span>
+          <span id="header-pickup-label">Pickup: Room 412</span>
+        </div>
+      </div>
+
+      <div class="search-wrapper">
+        <label for="search-input" class="sr-only">Search products</label>
+        <span class="search-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </span>
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="Search Amul, Silk, Lakme sunscreen..."
+          autocomplete="off"
+        />
+        <button
+          type="button"
+          id="clear-search-btn"
+          class="clear-search-btn"
+          aria-label="Clear search"
+          hidden
+        >
+          &times;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="info-strip-section" aria-label="Store offer and pickup details">
+      <div class="container">
+        <div class="info-strip">
+          <div class="info-strip-main">
+            <span class="info-badge" aria-hidden="true">🔥</span>
+            <div>
+              <p class="info-strip-title">
+                Launch Offer: Up to 51% OFF • Pickup at <strong id="strip-pickup-location">Room 412</strong>
+              </p>
+              <p class="info-strip-sub">
+                Max 1 pc per item per user • UPI prepaid only (No Cash/COD) • No hidden fees.
+              </p>
+            </div>
+          </div>
+          <div class="info-strip-timings" id="strip-timings">
+            Daily: 5:00 PM – 11:00 PM
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="categories-nav" aria-label="Product categories">
+      <div class="container">
+        <div id="category-chips" class="category-chips" role="tablist" aria-label="Filter by category"></div>
+      </div>
+    </nav>
+
+    <section class="catalog-section" aria-labelledby="catalog-heading">
+      <div class="container">
+        <div class="catalog-header">
+          <h2 id="catalog-heading" class="section-title">All Items</h2>
+          <span id="product-count" class="product-count" aria-live="polite"></span>
+        </div>
+
+        <div id="product-grid" class="product-grid" aria-live="polite"></div>
+
+        <div id="empty-search-state" class="empty-state" hidden>
+          <div class="empty-state-emoji" aria-hidden="true">🔎</div>
+          <h3 class="empty-state-title">No matching items found</h3>
+          <p class="empty-state-desc">
+            Try another keyword or reset to see all launch offer items.
+          </p>
+          <button type="button" id="reset-filters-btn" class="btn btn-secondary">
+            Show all items
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand" id="footer-store-name">Room 412 Mart</p>
+      <p class="footer-meta">
+        <span>Pickup: <strong id="footer-pickup">Room 412</strong> (No delivery)</span>
+        <span aria-hidden="true">•</span>
+        <span id="footer-timings">Daily: 5:00 PM – 11:00 PM</span>
+      </p>
+      <p class="footer-promise">Launch Offer Prices • Max 1 unit per item • UPI Only • No hidden fees.</p>
+    </div>
+  </footer>
+
+  <div id="cart-bar" class="cart-bar" aria-live="polite">
+    <div class="cart-bar-inner">
+      <div class="cart-bar-info">
+        <span id="cart-bar-count" class="cart-bar-count">0 items</span>
+        <div class="cart-bar-price-row">
+          <span id="cart-bar-total" class="cart-bar-total">₹0</span>
+          <span id="cart-bar-savings" class="cart-bar-savings"></span>
+        </div>
+      </div>
+      <button type="button" id="open-cart-btn" class="cart-bar-btn">
+        View Cart <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+
+  <aside
+    id="cart-drawer"
+    class="cart-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-title"
+    hidden
+  >
+    <div class="drawer-header">
+      <div class="drawer-header-left">
+        <button
+          type="button"
+          id="drawer-back-btn"
+          class="icon-btn"
+          aria-label="Back to cart"
+          hidden
+        >
+          ←
+        </button>
+        <h2 id="drawer-title" class="drawer-title">Your Cart</h2>
+      </div>
+      <button
+        type="button"
+        id="close-drawer-btn"
+        class="icon-btn"
+        aria-label="Close cart"
+      >
+        &times;
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div id="step-cart" class="drawer-step">
+        <div id="empty-cart-state" class="empty-state empty-state-compact" hidden>
+          <div class="empty-state-emoji" aria-hidden="true">🧺</div>
+          <h3 class="empty-state-title">Your cart is empty</h3>
+          <p class="empty-state-desc">
+            Grab launch-offer chocolates &amp; sunscreen to pick up from <span class="js-pickup-room">Room 412</span>.
+          </p>
+          <button type="button" id="browse-items-btn" class="btn btn-primary">
+            Browse deals
+          </button>
+        </div>
+
+        <div id="cart-filled-content">
+          <p class="limit-banner">
+            ⚡ Launch Offer Rule: Maximum <strong>1 pc per item</strong> per person.
+          </p>
+
+          <div id="cart-items-list" class="cart-items-list"></div>
+
+          <div class="bill-card">
+            <h3 class="bill-title">Bill Summary</h3>
+            <div class="bill-row bill-row-muted">
+              <span>Total MRP</span>
+              <span id="bill-mrp-total" class="strike-text">₹0</span>
+            </div>
+            <div class="bill-row">
+              <span>Launch Discount</span>
+              <span id="bill-discount" class="bill-free">-₹0</span>
+            </div>
+            <div class="bill-row bill-row-muted">
+              <span>Tax, packing &amp; fees</span>
+              <span class="bill-free">₹0</span>
+            </div>
+            <div class="bill-row bill-row-muted">
+              <span>Self-pickup (<span class="js-pickup-room">Room 412</span>)</span>
+              <span class="bill-free">Free</span>
+            </div>
+            <div class="bill-divider"></div>
+            <div class="bill-row bill-total-row">
+              <span>Total to pay (UPI only)</span>
+              <span id="bill-total">₹0</span>
+            </div>
+            <p id="bill-savings-pill" class="mrp-promise-pill">
+              🎉 You save ₹0! No tax. No hidden fees.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div id="step-checkout" class="drawer-step" hidden>
+        <div class="checkout-pickup-note">
+          <span aria-hidden="true">🚫</span>
+          <span>
+            <strong>UPI Payment Only (No Cash / COD).</strong> Pay using the QR or UPI ID below, then confirm your order on WhatsApp.
+          </span>
+        </div>
+
+        <div class="upi-payment-card">
+          <div class="upi-card-header">
+            <span class="upi-badge">UPI PREPAID</span>
+            <strong id="upi-amount-label" class="upi-amount">Pay ₹0</strong>
+          </div>
+
+          <div class="upi-qr-box">
+            <img
+              id="upi-qr-img"
+              src="my qr.jpeg"
+              alt="Scan UPI QR code to pay Divyansh Gupta"
+              class="upi-qr-img"
+            />
+            <div id="upi-qr-fallback" class="upi-qr-fallback" hidden>
+              <span class="qr-placeholder-icon" aria-hidden="true">📱</span>
+              <p>QR image not loaded</p>
+              <small>Ensure <code>my qr.jpeg</code> is in the same folder, or pay using the UPI ID below</small>
+            </div>
+          </div>
+
+          <div class="upi-id-row">
+            <div>
+              <span class="upi-id-label">UPI ID</span>
+              <strong id="upi-id-text" class="upi-id-value">8299280337@ptyes</strong>
+            </div>
+            <button type="button" id="copy-upi-btn" class="copy-upi-btn">
+              Copy ID
+            </button>
+          </div>
+
+          <a id="upi-pay-link" href="#" class="btn btn-upi-app btn-full">
+            Pay via UPI App (GPay / PhonePe / Paytm)
+          </a>
+        </div>
+
+        <form id="checkout-form" class="checkout-form" novalidate>
+          <div class="form-group">
+            <label for="customer-name" class="form-label">Your Name <span class="required">*</span></label>
+            <input
+              type="text"
+              id="customer-name"
+              name="name"
+              class="form-input"
+              placeholder="e.g. Aarav Sharma"
+              autocomplete="name"
+              required
+            />
+            <p class="field-error" id="error-name" role="alert"></p>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="customer-room" class="form-label">Room Number <span class="required">*</span></label>
+              <input
+                type="text"
+                id="customer-room"
+                name="room"
+                class="form-input"
+                placeholder="e.g. 208 or B-314"
+                required
+              />
+              <p class="field-error" id="error-room" role="alert"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="customer-phone" class="form-label">Phone Number <span class="required">*</span></label>
+              <input
+                type="tel"
+                id="customer-phone"
+                name="phone"
+                class="form-input"
+                placeholder="10-digit mobile"
+                inputmode="numeric"
+                autocomplete="tel"
+                required
+              />
+              <p class="field-error" id="error-phone" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="pickup-slot" class="form-label">Preferred Pickup Slot <span class="required">*</span></label>
+            <select id="pickup-slot" name="pickupSlot" class="form-select" required></select>
+            <p class="field-error" id="error-slot" role="alert"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="upi-utr" class="form-label">UPI Transaction ID / Last 4 digits <span class="optional-tag">(optional)</span></label>
+            <input
+              type="text"
+              id="upi-utr"
+              name="utr"
+              class="form-input"
+              placeholder="e.g. 4821 (helps verify faster)"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="upi-checkbox-row">
+              <input type="checkbox" id="upi-confirmed" name="upiConfirmed" required />
+              <span>I have completed the UPI payment and will share the payment screenshot on WhatsApp. <span class="required">*</span></span>
+            </label>
+            <p class="field-error" id="error-upi" role="alert"></p>
+          </div>
+
+          <div class="checkout-mini-summary">
+            <div>
+              <span class="mini-label">Total Payable (UPI Only)</span>
+              <span class="mini-sub">Pickup from <span class="js-pickup-room">Room 412</span> • No tax</span>
+            </div>
+            <strong id="checkout-total-display" class="mini-amount">₹0</strong>
+          </div>
+        </form>
+      </div>
+
+      <div id="step-confirmation" class="drawer-step" hidden>
+        <div class="confirm-hero">
+          <div class="confirm-check" aria-hidden="true">✓</div>
+          <h3 class="confirm-title">Order Ready to Send!</h3>
+          <p class="confirm-subtitle">
+            Send the pre-filled message on WhatsApp along with your <strong>UPI payment screenshot</strong> so I can keep your items ready at <strong class="js-pickup-room">Room 412</strong>.
+          </p>
+        </div>
+
+        <div id="confirmation-summary" class="confirm-summary-card"></div>
+
+        <div class="confirm-actions">
+          <a
+            id="whatsapp-reopen-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-whatsapp btn-full"
+          >
+            Open WhatsApp &amp; Send Order
+          </a>
+          <button type="button" id="confirm-done-btn" class="btn btn-secondary btn-full">
+            Back to Store
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="drawer-footer" class="drawer-footer">
+      <button type="button" id="proceed-checkout-btn" class="btn btn-primary btn-full">
+        Pay via UPI &amp; Pickup Details →
+      </button>
+
+      <button
+        type="submit"
+        form="checkout-form"
+        id="place-order-btn"
+        class="btn btn-whatsapp btn-full"
+        hidden
+      >
+        Confirm &amp; Send Order on WhatsApp →
+      </button>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
