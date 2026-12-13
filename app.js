@@ -5,13 +5,13 @@ const CONFIG = {
   upiPayeeName: "Divyansh Gupta",
   upiQrImage: "qr.jpeg",
   pickupLocation: "Room 412",
-  storeTimings: "Daily: 5:00 PM – 11:00 PM",
+  storeTimings: "Daily: 7:00 PM – 3:00 AM",
   maxQtyPerItem: 1,
   pickupSlots: [
-    "Today 6:00 – 8:00 PM",
-    "Today 8:00 – 10:00 PM",
-    "Tomorrow 9:00 – 11:00 AM",
-    "Tomorrow 6:00 – 8:00 PM",
+    "Tonight 8:00 – 10:00 PM",
+    "Tonight 10:00 – 12:00 AM",
+    "Late Night 12:00 – 2:00 AM",
+    "Late Night 2:00 – 3:00 AM",
   ],
   storeOpen: true,
 };
