@@ -3,7 +3,7 @@ const CONFIG = {
   whatsappNumber: "918299280337",
   upiId: "8299280337@ptyes",
   upiPayeeName: "Divyansh Gupta",
-  upiQrImage: "my qr.jpeg",
+  upiQrImage: "qr.jpeg",
   pickupLocation: "Room 412",
   storeTimings: "Daily: 5:00 PM – 11:00 PM",
   maxQtyPerItem: 1,
