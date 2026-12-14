@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — Room 412 Mart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      padding-bottom: 48px;
+    }
+
+    /* Login Screen */
+    .login-shell {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: var(--space-4);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      box-shadow: var(--shadow-md);
+    }
+
+    .login-head {
+      text-align: center;
+      margin-bottom: var(--space-5);
+    }
+
+    .login-head .brand-logo {
+      margin: 0 auto var(--space-3);
+      width: 52px;
+      height: 52px;
+      font-size: 1.1rem;
+    }
+
+    .login-head h1 {
+      margin: 0 0 4px;
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .login-head p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Admin Header */
+    .admin-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+      padding: 12px 0;
+    }
+
+    .admin-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      border-radius: 11px;
+    }
+
+    .btn-danger-soft {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #f5c2c2;
+    }
+
+    .btn-danger-soft:hover:not(:disabled) {
+      background: #fbd5d5;
+    }
+
+    /* Store Status Switch Card */
+    .status-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px var(--space-4);
+      margin-top: var(--space-4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .status-strip-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-strip-info strong {
+      display: block;
+      font-size: 0.94rem;
+    }
+
+    .status-strip-info span {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .toggle-btn {
+      min-height: 40px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: none;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .toggle-btn.is-open {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1.5px solid #a7e4c5;
+    }
+
+    .toggle-btn.is-closed {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1.5px solid #f5bcbc;
+    }
+
+    /* KPI Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-3);
+      margin-top: var(--space-4);
+    }
+
+    @media (min-width: 720px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .stat-value {
+      margin-top: 4px;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--brand-dark);
+      line-height: 1.2;
+    }
+
+    .stat-card.highlight {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    .stat-card.highlight .stat-value {
+      color: var(--accent);
+    }
+
+    /* Admin Tabs */
+    .admin-tabs {
+      display: flex;
+      gap: var(--space-2);
+      margin-top: var(--space-5);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: var(--space-3);
+      overflow-x: auto;
+    }
+
+    .admin-panel {
+      margin-top: var(--space-4);
+    }
+
+    .panel-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-4);
+    }
+
+    /* Order Cards */
+    .orders-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .order-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .order-card.needs-verify {
+      border-color: #f5cc7a;
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.12);
+    }
+
+    .order-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-3);
+    }
+
+    .order-code-text {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--brand-dark);
+    }
+
+    .order-time {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .order-body-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+
+    @media (min-width: 720px) {
+      .order-body-grid {
+        grid-template-columns: 1.4fr 1fr;
+      }
+    }
+
+    .order-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.86rem;
+    }
+
+    .order-info-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .order-info-row span {
+      color: var(--text-secondary);
+      min-width: 84px;
+    }
+
+    .order-items-box {
+      margin-top: var(--space-3);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+    }
+
+    .order-item-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 3px 0;
+    }
+
+    .order-total-line {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px dashed var(--border);
+      margin-top: 6px;
+      padding-top: 6px;
+      font-weight: 800;
+      color: var(--brand-dark);
+    }
+
+    .proof-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .proof-thumb {
+      width: 100%;
+      max-height: 190px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #ffffff;
+      cursor: zoom-in;
+      border: 1px solid var(--border);
+    }
+
+    .order-actions {
+      margin-top: var(--space-4);
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .order-actions-left,
+    .order-actions-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Inventory Cards */
+    .inventory-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+
+    @media (min-width: 760px) {
+      .inventory-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .inv-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .inv-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .inv-thumb {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      padding: 4px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 1.8rem;
+    }
+
+    .inv-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .inv-inputs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .inv-inputs label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .inv-inputs input {
+      width: 100%;
+      min-height: 40px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .inv-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .add-product-card,
+    .settings-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      margin-bottom: var(--space-5);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+    }
+
+    @media (min-width: 640px) {
+      .form-grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    /* Fullscreen Screenshot Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(15, 10, 24, 0.86);
+      display: grid;
+      place-items: center;
+      padding: var(--space-4);
+    }
+
+    .lightbox-inner {
+      max-width: 520px;
+      width: 100%;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: var(--space-3);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .lightbox-img {
+      width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #111827;
+    }
+  </style>
+</head>
+<body>
+  <!-- LOGIN VIEW -->
+  <section id="login-view" class="login-shell">
+    <div class="login-card">
+      <div class="login-head">
+        <div class="brand-logo" aria-hidden="true">412</div>
+        <h1>Admin Dashboard</h1>
+        <p>Sign in with your Supabase Admin account</p>
+      </div>
+
+      <div id="login-error" class="server-error-banner" role="alert" hidden></div>
+
+      <form id="login-form" class="checkout-form">
+        <div class="form-group">
+          <label for="admin-email" class="form-label">Admin Email</label>
+          <input
+            type="email"
+            id="admin-email"
+            class="form-input"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="admin-password" class="form-label">Password</label>
+          <input
+            type="password"
+            id="admin-password"
+            class="form-input"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <button type="submit" id="login-btn" class="btn btn-primary btn-full">
+          Sign In to Dashboard
+        </button>
+      </form>
+
+      <p style="text-align:center;margin:16px 0 0;font-size:0.82rem;">
+        <a href="index.html" style="color:var(--text-secondary);font-weight:700;">← Back to Storefront</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- DASHBOARD VIEW -->
+  <div id="dashboard-view" hidden>
+    <header class="site-header">
+      <div class="container admin-topbar">
+        <div class="brand-identity">
+          <div class="brand-logo" aria-hidden="true">412</div>
+          <div>
+            <h1 class="brand-title">Room 412 Mart — Admin</h1>
+            <p id="admin-user-email" class="brand-subtitle">Signed in</p>
+          </div>
+        </div>
+
+        <div class="admin-top-actions">
+          <a href="index.html" target="_blank" class="btn btn-secondary btn-sm">Open Store ↗</a>
+          <button type="button" id="refresh-all-btn" class="btn btn-secondary btn-sm">↻ Refresh</button>
+          <button type="button" id="logout-btn" class="btn btn-danger-soft btn-sm">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Live Open/Close Strip -->
+      <section class="status-strip">
+        <div class="status-strip-info">
+          <span id="admin-status-dot" class="status-dot"></span>
+          <div>
+            <strong id="admin-status-title">Store is OPEN</strong>
+            <span id="admin-status-sub">Students can place new UPI orders right now.</span>
+          </div>
+        </div>
+        <button type="button" id="toggle-store-btn" class="toggle-btn is-open">
+          Pause / Close Store
+        </button>
+      </section>
+
+      <!-- KPI Stats -->
+      <section class="stats-grid" aria-label="Store metrics">
+        <div class="stat-card highlight">
+          <div class="stat-label">Pending Verify</div>
+          <div id="stat-pending" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Ready / Active</div>
+          <div id="stat-active" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Orders</div>
+          <div id="stat-orders" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Revenue (UPI)</div>
+          <div id="stat-revenue" class="stat-value">₹0</div>
+        </div>
+      </section>
+
+      <!-- Tabs -->
+      <nav class="admin-tabs" role="tablist" aria-label="Admin sections">
+        <button type="button" class="chip active" data-tab="orders" role="tab" aria-selected="true">
+          📦 Orders
+        </button>
+        <button type="button" class="chip" data-tab="inventory" role="tab" aria-selected="false">
+          🏷️ Inventory &amp; Stock
+        </button>
+        <button type="button" class="chip" data-tab="settings" role="tab" aria-selected="false">
+          ⚙️ Store Settings
+        </button>
+      </nav>
+
+      <!-- TAB 1: ORDERS -->
+      <section id="panel-orders" class="admin-panel">
+        <div class="panel-toolbar">
+          <div id="order-filter-chips" class="category-chips" style="padding:0;">
+            <button type="button" class="chip active" data-status="ALL">All</button>
+            <button type="button" class="chip" data-status="Pending Verification">Pending Verify</button>
+            <button type="button" class="chip" data-status="Verified & Packing">Packing</button>
+            <button type="button" class="chip" data-status="Ready for Pickup">Ready</button>
+            <button type="button" class="chip" data-status="Picked Up">Picked Up</button>
+            <button type="button" class="chip" data-status="Cancelled">Cancelled</button>
+          </div>
+        </div>
+
+        <div id="orders-list" class="orders-list"></div>
+
+        <div id="orders-empty" class="empty-state" hidden>
+          <div class="empty-state-emoji" aria-hidden="true">📭</div>
+          <h3 class="empty-state-title">No orders in this filter</h3>
+          <p class="empty-state-desc">New student orders will appear right here as soon as they checkout.</p>
+        </div>
+      </section>
+
+      <!-- TAB 2: INVENTORY -->
+      <section id="panel-inventory" class="admin-panel" hidden>
+        <div class="add-product-card">
+          <div class="panel-toolbar" style="margin-bottom:12px;">
+            <h2 class="section-title">Add New Product</h2>
+            <button type="button" id="toggle-add-form-btn" class="btn btn-secondary btn-sm">
+              + Show Form
+            </button>
+          </div>
+
+          <form id="add-product-form" class="checkout-form" hidden>
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label for="new-brand" class="form-label">Brand *</label>
+                <input type="text" id="new-brand" class="form-input" placeholder="e.g. Maggi" required />
+              </div>
+              <div class="form-group">
+                <label for="new-name" class="form-label">Product Name *</label>
+                <input type="text" id="new-name" class="form-input" placeholder="e.g. 2-Minute Masala Noodles" required />
+              </div>
+              <div class="form-group">
+                <label for="new-category" class="form-label">Category *</label>
+                <select id="new-category" class="form-select" required>
+                  <option value="Chocolates">Chocolates</option>
+                  <option value="Skincare & Sun">Skincare &amp; Sun</option>
+                  <option value="Snacks">Snacks</option>
+                  <option value="Personal Care">Personal Care</option>
+                  <option value="Beverages">Beverages</option>
+                  <option value="Essentials">Essentials</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label for="new-size" class="form-label">Size / Weight *</label>
+                <input type="text" id="new-size" class="form-input" placeholder="e.g. 70 g or 150 ml" required />
+              </div>
+              <div class="form-group">
+                <label for="new-mrp" class="form-label">MRP (₹) *</label>
+                <input type="number" id="new-mrp" class="form-input" min="1" placeholder="e.g. 100" required />
+              </div>
+              <div class="form-group">
+                <label for="new-price" class="form-label">Selling Price (₹) *</label>
+                <input type="number" id="new-price" class="form-input" min="1" placeholder="e.g. 69" required />
+              </div>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label for="new-stock" class="form-label">Opening Stock *</label>
+                <input type="number" id="new-stock" class="form-input" min="0" value="5" required />
+              </div>
+              <div class="form-group">
+                <label for="new-image" class="form-label">Image Filename / URL / Emoji *</label>
+                <input type="text" id="new-image" class="form-input" placeholder="e.g. maggi.png or 🍜" required />
+              </div>
+              <div class="form-group">
+                <label for="new-tag" class="form-label">Tag (optional)</label>
+                <input type="text" id="new-tag" class="form-input" placeholder="e.g. Launch Deal" />
+              </div>
+            </div>
+
+            <button type="submit" id="add-product-submit" class="btn btn-primary btn-sm" style="align-self:flex-start;">
+              Save New Product
+            </button>
+          </form>
+        </div>
+
+        <h2 class="section-title" style="margin-bottom:14px;">Live Inventory</h2>
+        <div id="inventory-grid" class="inventory-grid"></div>
+      </section>
+
+      <!-- TAB 3: SETTINGS -->
+      <section id="panel-settings" class="admin-panel" hidden>
+        <div class="settings-card">
+          <h2 class="section-title" style="margin-bottom:16px;">Store Configuration</h2>
+          <form id="settings-form" class="checkout-form">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="set-store-name" class="form-label">Store Name</label>
+                <input type="text" id="set-store-name" class="form-input" required />
+              </div>
+              <div class="form-group">
+                <label for="set-pickup" class="form-label">Pickup Room / Location</label>
+                <input type="text" id="set-pickup" class="form-input" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="set-timings" class="form-label">Store Timings Text</label>
+              <input type="text" id="set-timings" class="form-input" placeholder="e.g. Daily: 7:00 PM – 3:00 AM" required />
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="set-upi-id" class="form-label">UPI ID</label>
+                <input type="text" id="set-upi-id" class="form-input" required />
+              </div>
+              <div class="form-group">
+                <label for="set-upi-name" class="form-label">UPI Payee Name</label>
+                <input type="text" id="set-upi-name" class="form-input" required />
+              </div>
+            </div>
+
+            <button type="submit" id="save-settings-btn" class="btn btn-primary btn-sm" style="align-self:flex-start;">
+              Save Store Settings
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Screenshot Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" hidden>
+    <div class="lightbox-inner">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong id="lightbox-title">UPI Payment Proof</strong>
+        <button type="button" id="close-lightbox-btn" class="icon-btn" aria-label="Close preview">&times;</button>
+      </div>
+      <img id="lightbox-img" src="" alt="Full payment screenshot" class="lightbox-img" />
+      <a id="lightbox-open-tab" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+        Open Original in New Tab ↗
+      </a>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

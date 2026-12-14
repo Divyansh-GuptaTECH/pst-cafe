@@ -6,16 +6,14 @@
   <title>Room 412 Mart — Hostel Launch Sale</title>
   <meta
     name="description"
-    content="Launch offer deals on chocolates & skincare at Room 412. UPI only. Self-pickup from Room 412."
+    content="Launch offer deals on chocolates & skincare at Room 412. UPI prepaid only. Self-pickup from Room 412."
   />
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -33,13 +31,19 @@
           <div class="brand-logo" aria-hidden="true">412</div>
           <div>
             <h1 id="header-store-name" class="brand-title">Room 412 Mart</h1>
-            <p class="brand-subtitle">7:00 PM – 3:00 AM • Room Pickup Only • UPI Only</p>
+            <p class="brand-subtitle">Launch Deals • UPI Only • Self-Pickup</p>
           </div>
         </div>
 
-        <div class="pickup-pill" aria-label="Self pickup only from Room 412">
-          <span class="status-dot" id="status-dot" aria-hidden="true"></span>
-          <span id="header-pickup-label">Pickup: Room 412</span>
+        <div class="header-actions">
+          <button type="button" id="open-track-btn" class="track-header-btn">
+            <span aria-hidden="true">📦</span>
+            <span>Track Order</span>
+          </button>
+          <div class="pickup-pill" aria-label="Self pickup only from Room 412">
+            <span class="status-dot" id="status-dot" aria-hidden="true"></span>
+            <span id="header-pickup-label">Pickup: Room 412</span>
+          </div>
         </div>
       </div>
 
@@ -82,12 +86,12 @@
                 Launch Offer: Up to 51% OFF • Pickup at <strong id="strip-pickup-location">Room 412</strong>
               </p>
               <p class="info-strip-sub">
-                Room Pickup Only (No Delivery) — come to Room 412, pick up and go • UPI Prepaid Only.
+                Max 1 pc per item per phone • UPI prepaid only (No Cash/COD) • Live order tracking.
               </p>
             </div>
           </div>
           <div class="info-strip-timings" id="strip-timings">
-            Daily: 7:00 PM – 3:00 AM
+            Daily: 5:00 PM – 11:00 PM
           </div>
         </div>
       </div>
@@ -102,8 +106,15 @@
     <section class="catalog-section" aria-labelledby="catalog-heading">
       <div class="container">
         <div class="catalog-header">
-          <h2 id="catalog-heading" class="section-title">All Items</h2>
+          <h2 id="catalog-heading" class="section-title">Launch Offer Deals</h2>
           <span id="product-count" class="product-count" aria-live="polite"></span>
+        </div>
+
+        <div id="load-error-state" class="empty-state" hidden>
+          <div class="empty-state-emoji" aria-hidden="true">⚠️</div>
+          <h3 class="empty-state-title">Could not load live stock</h3>
+          <p id="load-error-text" class="empty-state-desc">Check your connection or Supabase API key and try again.</p>
+          <button type="button" id="retry-load-btn" class="btn btn-primary">Retry</button>
         </div>
 
         <div id="product-grid" class="product-grid" aria-live="polite"></div>
@@ -126,11 +137,11 @@
     <div class="container footer-inner">
       <p class="footer-brand" id="footer-store-name">Room 412 Mart</p>
       <p class="footer-meta">
-        <span>Room Pickup Only: <strong id="footer-pickup">Room 412</strong> (No delivery)</span>
+        <span>Pickup: <strong id="footer-pickup">Room 412</strong> (No delivery)</span>
         <span aria-hidden="true">•</span>
-        <span id="footer-timings">Daily: 7:00 PM – 3:00 AM</span>
+        <span id="footer-timings">Daily: 5:00 PM – 11:00 PM</span>
       </p>
-      <p class="footer-promise">Launch Offer Prices • Max 1 unit per item • UPI Only • No hidden fees.</p>
+      <p class="footer-promise">Launch Offer Prices • Max 1 unit per item • UPI Only • Live Inventory</p>
     </div>
   </footer>
 
@@ -176,7 +187,7 @@
         type="button"
         id="close-drawer-btn"
         class="icon-btn"
-        aria-label="Close cart"
+        aria-label="Close drawer"
       >
         &times;
       </button>
@@ -188,7 +199,7 @@
           <div class="empty-state-emoji" aria-hidden="true">🧺</div>
           <h3 class="empty-state-title">Your cart is empty</h3>
           <p class="empty-state-desc">
-            Grab launch-offer chocolates &amp; sunscreen to pick up from <span class="js-pickup-room">Room 412</span>. (Room Pickup Only — pick up and go!)
+            Grab launch-offer deals to pick up from <span class="js-pickup-room">Room 412</span>.
           </p>
           <button type="button" id="browse-items-btn" class="btn btn-primary">
             Browse deals
@@ -197,7 +208,7 @@
 
         <div id="cart-filled-content">
           <p class="limit-banner">
-            ⚡ Launch Offer Rule: Maximum <strong>1 pc per item</strong> per person.
+            ⚡ Launch Offer Rule: Maximum <strong>1 pc per item</strong> per phone number.
           </p>
 
           <div id="cart-items-list" class="cart-items-list"></div>
@@ -234,11 +245,13 @@
 
       <div id="step-checkout" class="drawer-step" hidden>
         <div class="checkout-pickup-note">
-          <span aria-hidden="true">⚠️</span>
+          <span aria-hidden="true">🚫</span>
           <span>
-            <strong>Mandatory:</strong> After paying, you <strong>MUST</strong> send your order message on <strong>WhatsApp along with the payment screenshot (SS)</strong>. No order is confirmed without the SS.
+            <strong>UPI Prepaid Only (No Cash / COD).</strong> Pay via QR or UPI ID below, upload the payment screenshot, and place your order directly here.
           </span>
         </div>
+
+        <div id="server-error-banner" class="server-error-banner" role="alert" hidden></div>
 
         <div class="upi-payment-card">
           <div class="upi-card-header">
@@ -248,15 +261,16 @@
 
           <div class="upi-qr-box">
             <img
-              id="upi-qr-img"
-              src="qr.jpeg"
-              alt="Scan UPI QR code to pay Divyansh Gupta"
-              class="upi-qr-img"
-            />
+  id="upi-qr-img"
+  src="qr.jpeg"
+  alt="Scan UPI QR code to pay Divyansh Gupta"
+  class="upi-qr-img"
+/>
+
             <div id="upi-qr-fallback" class="upi-qr-fallback" hidden>
               <span class="qr-placeholder-icon" aria-hidden="true">📱</span>
               <p>QR image not loaded</p>
-              <small>Ensure <code>qr.jpeg</code> is in the same folder, or pay using the UPI ID below</small>
+              <small>Use the UPI ID or UPI App button below to pay</small>
             </div>
           </div>
 
@@ -327,6 +341,31 @@
           </div>
 
           <div class="form-group">
+            <label for="payment-screenshot" class="form-label">Upload UPI Payment Screenshot <span class="required">*</span></label>
+            <label for="payment-screenshot" class="upload-dropzone" id="upload-dropzone">
+              <input
+                type="file"
+                id="payment-screenshot"
+                name="screenshot"
+                accept="image/*"
+                class="sr-only"
+                required
+              />
+              <div id="upload-placeholder" class="upload-placeholder">
+                <span class="upload-icon" aria-hidden="true">📸</span>
+                <strong>Tap to upload payment screenshot</strong>
+                <small>PNG or JPG (max 5 MB)</small>
+              </div>
+              <div id="upload-preview-wrap" class="upload-preview-wrap" hidden>
+                <img id="upload-preview-img" src="" alt="Selected payment screenshot preview" class="upload-preview-img" />
+                <span id="upload-file-name" class="upload-file-name"></span>
+                <span class="upload-change-pill">Tap to change</span>
+              </div>
+            </label>
+            <p class="field-error" id="error-screenshot" role="alert"></p>
+          </div>
+
+          <div class="form-group">
             <label for="upi-utr" class="form-label">UPI Transaction ID / Last 4 digits <span class="optional-tag">(optional)</span></label>
             <input
               type="text"
@@ -338,17 +377,9 @@
             />
           </div>
 
-          <div class="form-group">
-            <label class="upi-checkbox-row">
-              <input type="checkbox" id="upi-confirmed" name="upiConfirmed" required />
-              <span>I have completed the UPI payment and will share the payment screenshot on WhatsApp. <span class="required">*</span></span>
-            </label>
-            <p class="field-error" id="error-upi" role="alert"></p>
-          </div>
-
           <div class="checkout-mini-summary">
             <div>
-              <span class="mini-label">Total Payable (UPI Only)</span>
+              <span class="mini-label">Total Paid via UPI</span>
               <span class="mini-sub">Pickup from <span class="js-pickup-room">Room 412</span> • No tax</span>
             </div>
             <strong id="checkout-total-display" class="mini-amount">₹0</strong>
@@ -359,28 +390,70 @@
       <div id="step-confirmation" class="drawer-step" hidden>
         <div class="confirm-hero">
           <div class="confirm-check" aria-hidden="true">✓</div>
-          <h3 class="confirm-title">Order Ready to Send!</h3>
+          <h3 class="confirm-title">Order Placed Successfully!</h3>
           <p class="confirm-subtitle">
-            Send the pre-filled message on WhatsApp along with your <strong>UPI payment screenshot</strong> so I can keep your items ready at <strong class="js-pickup-room">Room 412</strong>.
+            Your order is saved in our system. Save your Order ID to track when it's ready for pickup at <strong class="js-pickup-room">Room 412</strong>.
           </p>
+        </div>
+
+        <div class="order-code-banner">
+          <div>
+            <span class="order-code-label">Order ID</span>
+            <strong id="confirm-order-code" class="order-code-value">R412-XXXX</strong>
+          </div>
+          <button type="button" id="copy-order-code-btn" class="copy-upi-btn">Copy ID</button>
         </div>
 
         <div id="confirmation-summary" class="confirm-summary-card"></div>
 
         <div class="confirm-actions">
-          <a
-            id="whatsapp-reopen-link"
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-whatsapp btn-full"
-          >
-            Open WhatsApp &amp; Send Order
-          </a>
+          <button type="button" id="confirm-track-btn" class="btn btn-primary btn-full">
+            Track Live Order Status →
+          </button>
           <button type="button" id="confirm-done-btn" class="btn btn-secondary btn-full">
             Back to Store
           </button>
         </div>
+      </div>
+
+      <div id="step-track" class="drawer-step" hidden>
+        <div id="recent-orders-wrap" class="recent-orders-wrap" hidden>
+          <p class="recent-orders-title">Your Recent Orders</p>
+          <div id="recent-orders-chips" class="recent-orders-chips"></div>
+        </div>
+
+        <form id="track-form" class="checkout-form" novalidate>
+          <div class="form-group">
+            <label for="track-order-code" class="form-label">Order ID <span class="required">*</span></label>
+            <input
+              type="text"
+              id="track-order-code"
+              class="form-input"
+              placeholder="e.g. R412-A7B9"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="track-phone" class="form-label">Registered Phone Number <span class="required">*</span></label>
+            <input
+              type="tel"
+              id="track-phone"
+              class="form-input"
+              placeholder="10-digit mobile"
+              inputmode="numeric"
+              required
+            />
+          </div>
+
+          <p class="field-error" id="error-track" role="alert"></p>
+
+          <button type="submit" id="track-submit-btn" class="btn btn-primary btn-full">
+            Check Order Status
+          </button>
+        </form>
+
+        <div id="track-result" class="track-result" hidden></div>
       </div>
     </div>
 
@@ -396,14 +469,15 @@
         class="btn btn-whatsapp btn-full"
         hidden
       >
-        Confirm &amp; Send Order on WhatsApp →
+        Place Order Now →
       </button>
     </div>
   </aside>
 
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="products.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
